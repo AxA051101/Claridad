@@ -1,0 +1,118 @@
+<resources>
+    <string name="app_name">Claridad</string>
+    <string name="app_tagline">Tu dinero, en calma y con criterio.</string>
+
+    <!-- Auth -->
+    <string name="auth_title">Claridad financiera\nsin ruido</string>
+    <string name="auth_subtitle">Registra tus ingresos y gastos en segundos y consulta a tu asesor de IA antes de cada compra importante.</string>
+    <string name="auth_feature_track">Control diario de ingresos y gastos</string>
+    <string name="auth_feature_ai">Evaluador inteligente de compras</string>
+    <string name="auth_feature_sync">Sincronizado de forma privada en tu cuenta</string>
+    <string name="auth_google_button">Continuar con Google</string>
+    <string name="auth_error_generic">No se pudo iniciar sesión. Intenta de nuevo.</string>
+    <string name="auth_illustration_desc">Ilustración minimalista de equilibrio financiero</string>
+
+    <!-- Navigation -->
+    <string name="nav_overview">Resumen</string>
+    <string name="nav_transactions">Movimientos</string>
+    <string name="nav_advisor">Asesor IA</string>
+    <string name="action_add_transaction">Nuevo movimiento</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_prev_month">Mes anterior</string>
+    <string name="action_next_month">Mes siguiente</string>
+
+    <!-- Overview -->
+    <string name="overview_balance_label">Balance del mes</string>
+    <string name="overview_income_label">Ingresos</string>
+    <string name="overview_expense_label">Gastos</string>
+    <string name="overview_savings_rate">Tasa de ahorro</string>
+    <string name="overview_goal_label">Meta: %1$d%%</string>
+    <string name="overview_budget_used">Presupuesto usado</string>
+    <string name="overview_quick_income">Ingreso</string>
+    <string name="overview_quick_expense">Gasto</string>
+    <string name="overview_quick_evaluate">Evaluar compra</string>
+    <string name="overview_ai_pulse_title">Pulso mensual IA</string>
+    <string name="overview_ai_pulse_cta">Analizar mi mes</string>
+    <string name="overview_ai_pulse_refresh">Actualizar análisis</string>
+    <string name="overview_ai_pulse_prompt">Obtén un diagnóstico breve y dos consejos prácticos según tus movimientos reales.</string>
+    <string name="overview_ai_pulse_empty">Registra al menos un ingreso o gasto este mes para activar el pulso con IA.</string>
+    <string name="overview_categories_title">Dónde va tu dinero</string>
+    <string name="overview_recent_title">Movimientos recientes</string>
+    <string name="overview_view_all">Ver todos</string>
+    <string name="overview_empty_title">Tu mes comienza en blanco</string>
+    <string name="overview_empty_subtitle">Registra lo que generas y en qué gastas para ver tu balance real al instante.</string>
+
+    <!-- Transactions -->
+    <string name="filter_all">Todos</string>
+    <string name="filter_income">Ingresos</string>
+    <string name="filter_expense">Gastos</string>
+    <string name="search_transactions_hint">Buscar por concepto o categoría</string>
+    <string name="transactions_empty_title">Sin movimientos aquí</string>
+    <string name="transactions_empty_subtitle">Agrega tu primer ingreso o gasto con el botón + o cambia el filtro.</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_clear_search">Limpiar búsqueda</string>
+
+    <!-- Transaction Sheet -->
+    <string name="sheet_new_transaction">Registrar movimiento</string>
+    <string name="sheet_edit_transaction">Editar movimiento</string>
+    <string name="field_amount">Monto</string>
+    <string name="field_title">Concepto</string>
+    <string name="field_title_income_placeholder">Ej. Sueldo, proyecto freelance</string>
+    <string name="field_title_expense_placeholder">Ej. Supermercado, café, renta</string>
+    <string name="field_category">Categoría</string>
+    <string name="field_date">Fecha</string>
+    <string name="field_note">Nota opcional</string>
+    <string name="date_today">Hoy</string>
+    <string name="date_yesterday">Ayer</string>
+    <string name="date_two_days_ago">Hace 2 días</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="error_invalid_amount">Ingresa un monto mayor a cero.</string>
+    <string name="error_empty_title">Escribe un concepto breve.</string>
+
+    <!-- AI Purchase Advisor -->
+    <string name="advisor_title">¿Es una buena compra?</string>
+    <string name="advisor_subtitle">Evalúo el impacto real usando tus ingresos, gastos y meta de ahorro actual.</string>
+    <string name="advisor_item_label">¿Qué quieres comprar?</string>
+    <string name="advisor_item_placeholder">Ej. Audífonos, laptop, cena especial</string>
+    <string name="advisor_price_label">Precio estimado</string>
+    <string name="advisor_urgency_label">¿Qué tan necesario es?</string>
+    <string name="advisor_reason_label">Contexto opcional</string>
+    <string name="advisor_reason_placeholder">Ej. Lo necesito para trabajar o está en oferta</string>
+    <string name="advisor_evaluate_cta">Evaluar con IA</string>
+    <string name="advisor_evaluating">Analizando tus finanzas…</string>
+    <string name="advisor_score_label">Compatibilidad</string>
+    <string name="advisor_impact_label">Impacto en tu mes</string>
+    <string name="advisor_tip_label">Consejo inteligente</string>
+    <string name="advisor_action_buy">Registrar gasto</string>
+    <string name="advisor_action_skip">Evité comprarla</string>
+    <string name="advisor_saved_banner">Has evitado %1$s en compras impulsivas</string>
+    <string name="advisor_history_title">Evaluaciones recientes</string>
+    <string name="advisor_history_empty">Aún no has evaluado ninguna compra. Prueba antes de tu próximo gasto.</string>
+    <string name="decision_pending">Pendiente</string>
+    <string name="decision_bought">Comprado</string>
+    <string name="decision_saved">Ahorrado</string>
+    <string name="error_advisor_item">Cuéntame qué deseas comprar.</string>
+    <string name="error_advisor_price">Ingresa un precio válido mayor a cero.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Preferencias</string>
+    <string name="settings_currency">Moneda</string>
+    <string name="settings_savings_goal">Meta mensual de ahorro: %1$d%%</string>
+    <string name="settings_monthly_budget">Límite de gasto mensual (opcional)</string>
+    <string name="settings_monthly_budget_placeholder">Sin límite fijo</string>
+    <string name="settings_account_section">Cuenta</string>
+    <string name="settings_sign_out">Cerrar sesión</string>
+    <string name="settings_save">Guardar cambios</string>
+
+    <!-- Errors & Messages -->
+    <string name="error_retry">Reintentar</string>
+    <string name="error_loading_data">No pudimos cargar tus datos. Revisa tu conexión.</string>
+    <string name="msg_transaction_saved">Movimiento guardado</string>
+    <string name="msg_transaction_deleted">Movimiento eliminado</string>
+    <string name="msg_decision_bought">Compra registrada como gasto</string>
+    <string name="msg_decision_saved">¡Bien hecho! Ahorro registrado</string>
+    <string name="msg_preferences_saved">Preferencias actualizadas</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Claridad",
+  "description": "Gestión minimalista de dinero, ingresos y gastos con asesor de compras impulsado por IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

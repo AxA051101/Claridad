@@ -1,0 +1,221 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidExpenseCategory(cat) {
+      return cat in [
+        'FOOD',
+        'HOUSING',
+        'TRANSPORT',
+        'ENTERTAINMENT',
+        'HEALTH',
+        'SHOPPING',
+        'SUBSCRIPTIONS',
+        'EDUCATION',
+        'OTHER_EXPENSE'
+      ];
+    }
+
+    function isValidIncomeCategory(cat) {
+      return cat in [
+        'SALARY',
+        'FREELANCE',
+        'INVESTMENT',
+        'GIFT',
+        'OTHER_INCOME'
+      ];
+    }
+
+    function isValidTransaction(data, userId) {
+      return data.userId is string &&
+        data.userId == userId &&
+        data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.type is string &&
+        data.type in ['INCOME', 'EXPENSE'] &&
+        data.amountCents is int &&
+        data.amountCents > 0 &&
+        data.amountCents <= 99999999999 &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 80 &&
+        data.category is string &&
+        data.category.size() >= 1 &&
+        data.category.size() <= 40 &&
+        ((data.type == 'INCOME' && isValidIncomeCategory(data.category)) ||
+         (data.type == 'EXPENSE' && isValidExpenseCategory(data.category))) &&
+        (!('note' in data) || data.note == null || (data.note is string && data.note.size() <= 300)) &&
+        data.dateEpochDay is int &&
+        data.dateEpochDay >= 10000 &&
+        data.dateEpochDay <= 60000 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidEvaluation(data, userId) {
+      return data.userId is string &&
+        data.userId == userId &&
+        data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.itemName is string &&
+        data.itemName.size() >= 1 &&
+        data.itemName.size() <= 100 &&
+        data.amountCents is int &&
+        data.amountCents > 0 &&
+        data.amountCents <= 99999999999 &&
+        data.category is string &&
+        data.category.size() >= 1 &&
+        data.category.size() <= 40 &&
+        isValidExpenseCategory(data.category) &&
+        data.urgency is string &&
+        data.urgency in ['ESSENTIAL', 'USEFUL', 'WANT'] &&
+        data.verdict is string &&
+        data.verdict in ['BUY', 'WAIT', 'SKIP'] &&
+        data.score is int &&
+        data.score >= 0 &&
+        data.score <= 100 &&
+        data.headline is string &&
+        data.headline.size() >= 1 &&
+        data.headline.size() <= 160 &&
+        data.reasoning is string &&
+        data.reasoning.size() >= 1 &&
+        data.reasoning.size() <= 1200 &&
+        data.impactSummary is string &&
+        data.impactSummary.size() >= 1 &&
+        data.impactSummary.size() <= 300 &&
+        data.smartTip is string &&
+        data.smartTip.size() >= 1 &&
+        data.smartTip.size() <= 400 &&
+        data.decision is string &&
+        data.decision in ['PENDING', 'BOUGHT', 'SAVED'] &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidPreferences(data, userId) {
+      return data.userId is string &&
+        data.userId == userId &&
+        data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.currencyCode is string &&
+        data.currencyCode.size() == 3 &&
+        data.currencyCode in ['USD', 'MXN', 'EUR', 'COP', 'ARS', 'CLP', 'PEN'] &&
+        data.savingsGoalPercent is int &&
+        data.savingsGoalPercent >= 0 &&
+        data.savingsGoalPercent <= 90 &&
+        (!('monthlyBudgetCents' in data) || data.monthlyBudgetCents == null ||
+          (data.monthlyBudgetCents is int && data.monthlyBudgetCents >= 0 && data.monthlyBudgetCents <= 99999999999)) &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/transactions/{transactionId} {
+      allow get: if isOwner(userId) && isValidId(transactionId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(transactionId) &&
+        incoming().keys().hasAll([
+          'userId', 'type', 'amountCents', 'title', 'category', 'dateEpochDay', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'type', 'amountCents', 'title', 'category', 'note', 'dateEpochDay', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidTransaction(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(transactionId) &&
+        isValidTransaction(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'type', 'amountCents', 'title', 'category', 'note', 'dateEpochDay', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(transactionId);
+    }
+
+    match /users/{userId}/evaluations/{evaluationId} {
+      allow get: if isOwner(userId) && isValidId(evaluationId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(evaluationId) &&
+        incoming().keys().hasAll([
+          'userId', 'itemName', 'amountCents', 'category', 'urgency',
+          'verdict', 'score', 'headline', 'reasoning', 'impactSummary',
+          'smartTip', 'decision', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'itemName', 'amountCents', 'category', 'urgency',
+          'verdict', 'score', 'headline', 'reasoning', 'impactSummary',
+          'smartTip', 'decision', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().decision == 'PENDING' &&
+        isValidEvaluation(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(evaluationId) &&
+        isValidEvaluation(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        existing().decision == 'PENDING' &&
+        incoming().decision in ['BOUGHT', 'SAVED'] &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['decision', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(evaluationId);
+    }
+
+    match /users/{userId}/settings/{settingId} {
+      allow get: if isOwner(userId) && settingId == 'preferences';
+
+      allow create: if isOwner(userId) &&
+        settingId == 'preferences' &&
+        incoming().keys().hasAll([
+          'userId', 'currencyCode', 'savingsGoalPercent', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'currencyCode', 'savingsGoalPercent', 'monthlyBudgetCents', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        settingId == 'preferences' &&
+        isValidPreferences(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'currencyCode', 'savingsGoalPercent', 'monthlyBudgetCents', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && settingId == 'preferences';
+    }
+  }
+}
